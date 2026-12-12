@@ -14,6 +14,7 @@ Understand how hash functions work and how salt and pepper improve password secu
 - Salt
 - Pepper
 - Password hashing
+- Argon2id
 
 ## 3. Experiments
 
@@ -21,7 +22,7 @@ Understand how hash functions work and how salt and pepper improve password secu
 - [x] Experiment 2: Compare hash values for different inputs.
 - [x] Experiment 3: Generate different hashes using salt.
 - [x] Experiment 4: Understand pepper.
-- [ ] Experiment 5: Implement password hashing with Argon2id.
+- [x] Experiment 5: Implement password hashing with Argon2id.
 
 ## 4. Key Findings
 
@@ -29,7 +30,6 @@ Understand how hash functions work and how salt and pepper improve password secu
 
 - SHA-256 generates a 256-bit hash value.
 - The hexadecimal representation consists of 64 characters.
-- A small change in input produces a significantly different hash.
 - The same input always generates the same hash value.
 
 ### Experiment 2: Different Inputs
@@ -50,15 +50,37 @@ Understand how hash functions work and how salt and pepper improve password secu
 - Pepper should be kept secret.
 - Pepper should be stored separately from the password database.
 
+### Experiment 5: Argon2id
+
+- Installed the `argon2-cffi` Python library.
+- Generated a password hash using Argon2id.
+- Argon2id automatically generates a random salt.
+- The same password can produce different hash values because of the random salt.
+- Verified the password using `ph.verify()`.
+- Password verification was successful.
+
+#### Argon2id Configuration
+
+- Algorithm: Argon2id
+- Version: 19
+- Memory cost: 65536 KiB (64 MiB)
+- Time cost: 3
+- Parallelism: 4
+
 ### Conclusion
 
 Salt and pepper provide different layers of protection for password storage.
 
 SHA-256 alone is not recommended for password storage. Dedicated password hashing algorithms, such as Argon2id, should be used.
 
+Argon2id uses computational and memory costs to make password-guessing attacks more difficult.
+
+The salt and pepper experiments are simplified demonstrations.
+They are not production-ready password storage implementations.
+
 ## 5. References
 
 - OWASP Password Storage Cheat Sheet
 - Python hashlib documentation
 - Python secrets documentation
-
+- argon2-cffi documentation
