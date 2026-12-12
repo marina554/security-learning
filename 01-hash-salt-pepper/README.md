@@ -75,12 +75,19 @@ SHA-256 alone is not recommended for password storage. Dedicated password hashin
 
 Argon2id uses computational and memory costs to make password-guessing attacks more difficult.
 
+<<<<<<< HEAD
 The salt and pepper experiments are simplified demonstrations.
 They are not production-ready password storage implementations.
 
+=======
+>>>>>>> 40943de (Document Argon2id password hashing experiment)
 ## 5. References
 
 - OWASP Password Storage Cheat Sheet
 - Python hashlib documentation
 - Python secrets documentation
+<<<<<<< HEAD
 - argon2-cffi documentation
+=======
+- argon2-cffi documentation
+>>>>>>> 40943de (Document Argon2id password hashing experiment)
