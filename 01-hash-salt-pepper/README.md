@@ -37,11 +37,11 @@ To be completed.
 
 - SHA-256 generates a 256-bit hash value.
 - The hexadecimal representation consists of 64 characters.
-- A small change in input produces a significantly different hash.
+- Changing one character in the input produces a significantly different hash.
 - The same input always generates the same hash value.
 
 ### Conclusion
 
 SHA-256 is a one-way hash function.
-However, it is not recommended to use SHA-256 alone
+However, SHA-256 alone is not recommended
 for password storage.
