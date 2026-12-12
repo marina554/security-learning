@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
@@ -21,3 +22,39 @@ try:
     print("\nPassword verification: SUCCESS")
 except VerifyMismatchError:
     print("\nPassword verification: FAILED")
+=======
+# Password
+password = "password123"
+
+# Salt and Pepper
+salt = "random_salt_A"
+pepper = "secret_pepper_2026"
+
+# A: Password only
+hash_a = hashlib.sha256(
+    password.encode("utf-8")
+).hexdigest()
+
+# B: Password + Salt
+hash_b = hashlib.sha256(
+    (password + salt).encode("utf-8")
+).hexdigest()
+
+# C: Password + Salt + Pepper
+hash_c = hashlib.sha256(
+    (password + salt + pepper).encode("utf-8")
+).hexdigest()
+
+# Display results
+print("A: Password only")
+print(hash_a)
+
+print("\nB: Password + Salt")
+print(hash_b)
+
+print("\nC: Password + Salt + Pepper")
+print(hash_c)
+
+print("\nA == B:", hash_a == hash_b)
+print("B == C:", hash_b == hash_c)
+>>>>>>> b3b1eec (Document hash, salt and pepper experiments)
