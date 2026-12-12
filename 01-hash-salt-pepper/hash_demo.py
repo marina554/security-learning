@@ -1,11 +1,23 @@
-import hashlib
 
-message = "password123"
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 
-hash_value = hashlib.sha256(
-    message.encode("utf-8")
-).hexdigest()
+# Password
+password = "password123"
 
-print("Original:", message)
-print("SHA-256:", hash_value)
-print("Length:", len(hash_value))
+# Create a PasswordHasher
+ph = PasswordHasher()
+
+# Generate an Argon2id hash
+hash_value = ph.hash(password)
+
+print("Original password:", password)
+print("\nArgon2id hash:")
+print(hash_value)
+
+# Verify the password
+try:
+    ph.verify(hash_value, password)
+    print("\nPassword verification: SUCCESS")
+except VerifyMismatchError:
+    print("\nPassword verification: FAILED")
